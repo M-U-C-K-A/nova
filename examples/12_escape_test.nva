@@ -1,0 +1,19 @@
+// 12_escape_test.nva - Test escape sequences in strings
+
+fn main() {
+    log("=== Escape Sequence Test ===", DATE_ISO, COLOR_SUCCESS);
+
+    // Test newlines
+    print("Line 1\nLine 2\nLine 3");
+
+    // Test tabs
+    print("Column1\tColumn2\tColumn3");
+
+    // Test combined
+    print("Name:\tJohn\nAge:\t25\nCity:\tParis");
+
+    // Test with colors
+    print("First line\nSecond line", COLOR_SUCCESS);
+
+    log("Escape test complete!", DATE_ISO, COLOR_SUCCESS);
+}

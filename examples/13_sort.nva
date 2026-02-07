@@ -1,0 +1,59 @@
+// 13_sort.nva - Sorting Algorithms Demo
+// Demonstrates the Nova sort library with various algorithms
+
+fn main() {
+	log("=== Nova Sorting Library ===", DATE_ISO, COLOR_SUCCESS);
+
+	// Create test array (will be expanded when full array syntax is available)
+	log("Sorting algorithms available:", COLOR_INFO);
+	print("- SORT_BUBBLE    : Bubble Sort O(n²)");
+	print("- SORT_INSERTION : Insertion Sort O(n²)");
+	print("- SORT_SELECTION : Selection Sort O(n²)");
+	print("- SORT_QUICK     : Quick Sort O(n log n)");
+	print("- SORT_MERGE     : Merge Sort O(n log n)");
+	print("- SORT_RADIX     : Radix Sort O(nk)");
+
+	log("\nUtility functions:", COLOR_INFO);
+	print("- nova_reverse_int(arr, len)");
+	print("- nova_shuffle_int(arr, len)");
+	print("- nova_is_sorted_int(arr, len)");
+
+	// Demo with inline C arrays (via extern when full interop is ready)
+	log("\nExample usage:", COLOR_MUTED);
+	print("var nums: int[] = [64, 34, 25, 12, 22, 11, 90];");
+	print("sort(nums, output, SORT_QUICK);");
+	print("// output: [11, 12, 22, 25, 34, 64, 90]");
+
+	var nums: int[] = [64, 34, 25, 12, 22, 11, 90];
+	// Output array must have same size as input
+	var output: int[] = [0, 0, 0, 0, 0, 0, 0];
+
+	log("\nOriginal:", COLOR_INFO);
+	log(nums);
+
+	log("\nQuick Sort:", COLOR_SUCCESS);
+	sort(nums, output, SORT_QUICK);
+	log(output);
+
+	log("Bubble Sort:", COLOR_SUCCESS);
+	sort(nums, output, SORT_BUBBLE);
+	log(output);
+
+	log("Insertion Sort:", COLOR_SUCCESS);
+	sort(nums, output, SORT_INSERTION);
+	log(output);
+
+	log("Selection Sort:", COLOR_SUCCESS);
+	sort(nums, output, SORT_SELECTION);
+	log(output);
+
+	log("Merge Sort:", COLOR_SUCCESS);
+	sort(nums, output, SORT_MERGE);
+	log(output);
+
+	log("Radix Sort:", COLOR_SUCCESS);
+	sort(nums, output, SORT_RADIX);
+	log(output);
+
+	log("\nSort library test complete!", DATE_ISO, COLOR_SUCCESS);
+}

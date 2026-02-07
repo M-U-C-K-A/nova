@@ -1,0 +1,35 @@
+// 06_prime_numbers.nva - Prime Number Generator
+// Finds all prime numbers up to a given limit
+
+fn main() {
+    log("=== Prime Numbers ===", COLOR_INFO);
+
+    var limit: int = 100;
+    var count: int = 0;
+    var n: int = 2;
+
+    log("Prime numbers up to 100:", COLOR_MUTED);
+
+    while (n <= limit) {
+        var is_prime: bool = true;
+        var divisor: int = 2;
+
+        // Check if n is divisible by any number from 2 to n-1
+        while (divisor < n) {
+            if (n % divisor == 0) {
+                is_prime = false;
+            }
+            divisor = divisor + 1;
+        }
+
+        if (is_prime) {
+            print_int(n);
+            count = count + 1;
+        }
+
+        n = n + 1;
+    }
+
+    log("Total primes found:", COLOR_INFO);
+    log(count, COLOR_SUCCESS);
+}

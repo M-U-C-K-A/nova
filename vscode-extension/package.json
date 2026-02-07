@@ -1,0 +1,39 @@
+{
+    "name": "nova-language",
+    "displayName": "Nova Language",
+    "description": "Syntax highlighting, autocompletion and hover documentation for Nova (.nva files)",
+    "version": "0.2.0",
+    "publisher": "nova-lang",
+    "engines": {
+        "vscode": "^1.60.0"
+    },
+    "categories": [
+        "Programming Languages"
+    ],
+    "activationEvents": [
+        "onLanguage:nova"
+    ],
+    "main": "./extension.js",
+    "contributes": {
+        "languages": [
+            {
+                "id": "nova",
+                "aliases": [
+                    "Nova",
+                    "nova"
+                ],
+                "extensions": [
+                    ".nva"
+                ],
+                "configuration": "./language-configuration.json"
+            }
+        ],
+        "grammars": [
+            {
+                "language": "nova",
+                "scopeName": "source.nova",
+                "path": "./syntaxes/nova.tmLanguage.json"
+            }
+        ]
+    }
+}

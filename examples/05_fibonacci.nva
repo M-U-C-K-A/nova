@@ -1,0 +1,26 @@
+// 05_fibonacci.nva - Fibonacci Sequence
+// Classic algorithm example - calculates Fibonacci numbers iteratively
+
+fn main() {
+    log("=== Fibonacci Sequence ===", COLOR_INFO);
+
+    var n: int = 20;  // Number of Fibonacci numbers to calculate
+
+    var fib1: int = 0;
+    var fib2: int = 1;
+    var i: int = 0;
+
+    log("First 20 Fibonacci numbers:", COLOR_MUTED);
+
+    while (i < n) {
+        print_int(fib1);
+
+        var next: int = fib1 + fib2;
+        fib1 = fib2;
+        fib2 = next;
+
+        i = i + 1;
+    }
+
+    log("Done!", COLOR_SUCCESS);
+}

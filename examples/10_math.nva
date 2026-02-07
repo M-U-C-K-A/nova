@@ -1,0 +1,66 @@
+// 10_math.nva - Math Library Demo
+// Demonstrates the Nova math package
+
+fn main() {
+	log("=== Nova Math Library ===", DATE_ISO, COLOR_SUCCESS);
+
+	// Trigonometry
+	log("Trigonometry:", COLOR_INFO);
+	var angle: float = 1.5708;
+	log("sin(pi/2):", COLOR_MUTED);
+	print(nova_sin(angle));
+	log("cos(0):", COLOR_MUTED);
+	print(nova_cos(0.0));
+	log("tan(pi/4):", COLOR_MUTED);
+	print(nova_tan(0.7854));
+
+	// Logarithms and exponentials
+	log("Logarithms:", COLOR_INFO);
+	log("log(2.718):", COLOR_MUTED);
+	print(nova_log(2.718281828));
+	log("log10(100):", COLOR_MUTED);
+	print(nova_log10(100.0));
+	log("exp(1):", COLOR_MUTED);
+	print(nova_exp(1.0));
+
+	// Power functions
+	log("Power Functions:", COLOR_INFO);
+	log("pow(2, 10):", COLOR_MUTED);
+	print(nova_pow(2.0, 10.0));
+	log("sqrt(256):", COLOR_MUTED);
+	print(nova_sqrt(256.0));
+	log("cbrt(27):", COLOR_MUTED);
+	print(nova_cbrt(27.0));
+
+	// Rounding
+	log("Rounding:", COLOR_INFO);
+	var val: float = 3.7;
+	log("floor(3.7):", COLOR_MUTED);
+	print(nova_floor(val));
+	log("ceil(3.7):", COLOR_MUTED);
+	print(nova_ceil(val));
+	log("round(3.7):", COLOR_MUTED);
+	print(nova_round(val));
+
+	// Utility functions
+	log("Utility Functions:", COLOR_INFO);
+	log("abs(-42.5):", COLOR_MUTED);
+	print(nova_abs(-42.5));
+	log("min(10, 5):", COLOR_MUTED);
+	print(nova_min(10.0, 5.0));
+	log("max(10, 5):", COLOR_MUTED);
+	print(nova_max(10.0, 5.0));
+	log("clamp(15, 0, 10):", COLOR_MUTED);
+	print(nova_clamp(15.0, 0.0, 10.0));
+	log("lerp(0, 100, 0.5):", COLOR_MUTED);
+	print(nova_lerp(0.0, 100.0, 0.5));
+
+	// Conversions
+	log("Angle Conversions:", COLOR_INFO);
+	log("degrees(PI):", COLOR_MUTED);
+	print(nova_degrees(3.14159265));
+	log("radians(180):", COLOR_MUTED);
+	print(nova_radians(180.0));
+
+	log("Math library test complete!", DATE_ISO, COLOR_SUCCESS);
+}

@@ -1,0 +1,40 @@
+// 02_control_flow.nva - Conditionals and Loops
+// Demonstrates if/else, while loops, and for loops
+
+fn main() {
+	// If/else statements
+	var score: int = 85;
+
+	if (score >= 90) {
+		log("Grade: A", COLOR_SUCCESS);
+	} else {
+		if (score >= 80) {
+			log("Grade: B", COLOR_INFO);
+		} else {
+			if (score >= 70) {
+				log("Grade: C", COLOR_WARNING);
+			} else {
+				log("Grade: F", COLOR_ERROR);
+			}
+		}
+	}
+
+	// While loop - countdown
+	log("Countdown:", COLOR_DEFAULT);
+	var i: int = 5;
+	while (i > 0) {
+		print(i);
+		i = i - 1;
+	}
+	log("Liftoff!", DATE_ISO, COLOR_SUCCESS);
+
+	// For loop - multiplication table
+	log("Table de 7:", DATE_TIMESTAMP , COLOR_INFO);
+	var j: int = 1;
+	while (j <= 10) {
+		var result: int = 7 * j;
+		print(result);
+		j = j + 1;
+	}
+	log("Fin du programme", DATE_TIMESTAMP, COLOR_SUCCESS);
+}

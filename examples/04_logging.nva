@@ -1,0 +1,43 @@
+// 04_logging.nva - Advanced Logging Features
+// Demonstrates all logging capabilities with colors and date formats
+
+fn main() {
+    log("=== Nova Logging Demo ===", COLOR_INFO);
+
+    // Basic logging shortcuts
+    log_info("Information message");
+    log_success("Operation completed successfully");
+    log_warning("Warning: resource usage high");
+    log_error("Error: connection failed");
+
+    // Log with custom colors
+    log("Custom blue message", COLOR_DEFAULT);
+    log("Green success", COLOR_SUCCESS);
+    log("Orange warning", COLOR_WARNING);
+    log("Red error", COLOR_ERROR);
+    log("Cyan info", COLOR_INFO);
+    log("Gray muted", COLOR_MUTED);
+
+    // Log with date formats
+    log("European format", DATE_EU, COLOR_DEFAULT);     // DD/MM/YYYY
+    log("American format", DATE_US, COLOR_DEFAULT);     // MM/DD/YYYY
+    log("ISO format", DATE_ISO, COLOR_DEFAULT);         // YYYY-MM-DD
+    log("Unix timestamp", DATE_TIMESTAMP, COLOR_MUTED); // 1707312000
+
+    // Log different types
+    var count: int = 42;
+    var price: float = 19.99;
+    var active: bool = true;
+
+    log(count, DATE_ISO, COLOR_SUCCESS);
+    log(price, COLOR_WARNING);
+    log(active, COLOR_INFO);
+
+    // Real-world usage example
+    log("Starting application...", DATE_ISO, COLOR_INFO);
+    log("Loading configuration...", DATE_ISO, COLOR_MUTED);
+    log("Connected to database", DATE_ISO, COLOR_SUCCESS);
+    log("Processing 1000 records", DATE_ISO, COLOR_INFO);
+    log("Cache miss detected", DATE_ISO, COLOR_WARNING);
+    log("All tasks completed", DATE_ISO, COLOR_SUCCESS);
+}

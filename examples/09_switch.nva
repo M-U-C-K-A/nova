@@ -1,0 +1,51 @@
+// 09_switch.nva - Switch/Case Statements
+// Demonstrates the new switch/case control flow
+
+fn main() {
+    log("=== Switch/Case Demo ===", COLOR_INFO);
+
+    var day: int = 3;
+
+    switch (day) {
+        case 1:
+            log("Lundi", COLOR_DEFAULT);
+        case 2:
+            log("Mardi", COLOR_DEFAULT);
+        case 3:
+            log("Mercredi", COLOR_SUCCESS);
+        case 4:
+            log("Jeudi", COLOR_DEFAULT);
+        case 5:
+            log("Vendredi", COLOR_INFO);
+        case 6:
+            log("Samedi", COLOR_WARNING);
+        case 7:
+            log("Dimanche", COLOR_WARNING);
+        default:
+            log("Jour invalide", COLOR_ERROR);
+    }
+
+    // Test with different values
+    var grade: int = 85;
+    var letter: int = grade / 10;
+
+    log("Note:", COLOR_MUTED);
+    print(grade);
+
+    switch (letter) {
+        case 10:
+            log("A+ Excellent!", COLOR_SUCCESS);
+        case 9:
+            log("A - Très bien", COLOR_SUCCESS);
+        case 8:
+            log("B - Bien", COLOR_INFO);
+        case 7:
+            log("C - Passable", COLOR_WARNING);
+        case 6:
+            log("D - Insuffisant", COLOR_WARNING);
+        default:
+            log("F - Échec", COLOR_ERROR);
+    }
+
+    log("Fin du test switch", DATE_ISO, COLOR_SUCCESS);
+}

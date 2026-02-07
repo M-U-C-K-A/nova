@@ -1,0 +1,52 @@
+// 03_math_operations.nva - Mathematical Operations
+// Demonstrates arithmetic and comparison operators
+
+fn main() {
+    log("=== Arithmetic Operations ===", COLOR_INFO);
+
+    var a: int = 15;
+    var b: int = 4;
+
+    // Basic arithmetic
+    var sum: int = a + b;
+    var diff: int = a - b;
+    var prod: int = a * b;
+    var quot: int = a / b;
+    var mod: int = a % b;
+
+    log("a = 15, b = 4", COLOR_MUTED);
+    log(sum, DATE_ISO, COLOR_DEFAULT);   // Addition: 19
+    log(diff, COLOR_DEFAULT);             // Subtraction: 11
+    log(prod, COLOR_DEFAULT);             // Multiplication: 60
+    log(quot, COLOR_DEFAULT);             // Division: 3
+    log(mod, COLOR_DEFAULT);              // Modulo: 3
+
+    log("=== Float Operations ===", COLOR_INFO);
+
+    var x: float = 10.5;
+    var y: float = 3.2;
+
+    var fsum: float = x + y;
+    var fdiff: float = x - y;
+    var fprod: float = x * y;
+    var fquot: float = x / y;
+
+    print_float(fsum);
+    print_float(fdiff);
+    print_float(fprod);
+    print_float(fquot);
+
+    log("=== Comparisons ===", COLOR_INFO);
+
+    var eq: bool = a == b;
+    var neq: bool = a != b;
+    var lt: bool = a < b;
+    var gt: bool = a > b;
+    var lte: bool = a <= b;
+    var gte: bool = a >= b;
+
+    print_bool(eq);   // false
+    print_bool(neq);  // true
+    print_bool(lt);   // false
+    print_bool(gt);   // true
+}

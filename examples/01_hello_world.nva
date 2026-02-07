@@ -1,0 +1,28 @@
+// 01_hello_world.nva - Introduction to Nova
+// A simple program demonstrating basic output and variables
+
+fn main() {
+    // Basic print - now polymorphic!
+    print(42);
+    print(3.14159);
+    print(true);
+
+    // Variables with explicit types
+    var name: string = "Nova";
+    var version: int = 1;
+    var pi: float = 3.14159;
+    var active: bool = true;
+
+    // Sized integers
+    var small: int[8] = 127;       // 8-bit integer
+    var medium: int[16] = 32000;   // 16-bit integer
+    var large: int[64] = 9999999;  // 64-bit integer
+
+    // Print results - unified syntax!
+    print(version);
+    print(pi);
+    print(active);
+    print(small);
+    print(medium);
+    print(large);
+}

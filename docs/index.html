@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Language Documentation</title>
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --border: #334155;
+            --code-bg: #020617;
+            --success: #4ade80;
+            --warning: #facc15;
+            --error: #f87171;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent: #0ea5e9;
+            --border: #e2e8f0;
+            --code-bg: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            display: flex;
+            min-height: 100vh;
+            transition: all 0.3s;
+        }
+
+        .sidebar {
+            width: 280px;
+            background-color: var(--bg-secondary);
+            border-right: 1px solid var(--border);
+            padding: 2rem;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            display: block;
+            text-decoration: none;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .btn-control {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 0.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            flex: 1;
+        }
+
+        .btn-control:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .nav-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .nav-header {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .nav-link {
+            display: block;
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.375rem 0;
+            font-size: 0.95rem;
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+        }
+
+        .main-content {
+            margin-left: 280px;
+            padding: 3rem 4rem;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: var(--text-primary);
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-top: 0;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            color: var(--accent);
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+
+        code {
+            font-family: 'Fira Code', monospace;
+            background-color: var(--bg-secondary);
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+            font-size: 0.9em;
+            color: var(--accent);
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            color: var(--text-primary);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5rem;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .note {
+            background-color: rgba(56, 189, 248, 0.1);
+            border-left: 4px solid var(--accent);
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .lang-en {
+            display: none;
+        }
+
+        .lang-fr {
+            display: block;
+        }
+
+        body.en .lang-en {
+            display: block;
+        }
+
+        body.en .lang-fr {
+            display: none;
+        }
+
+        .kw {
+            color: #f472b6;
+        }
+
+        .fn {
+            color: #60a5fa;
+        }
+
+        .str {
+            color: #4ade80;
+        }
+
+        .num {
+            color: #facc15;
+        }
+
+        .com {
+            color: #64748b;
+            font-style: italic;
+        }
+
+        .type {
+            color: #c084fc;
+        }
+    </style>
+</head>
+
+<body class="fr">
+    <nav class="sidebar">
+        <a href="#" class="logo">Nova Docs</a>
+        <div class="controls">
+            <button class="btn-control" onclick="toggleTheme()" id="themeBtn">☼ Light</button>
+            <button class="btn-control" onclick="toggleLang()" id="langBtn">EN / FR</button>
+        </div>
+        <div class="nav-group">
+            <div class="nav-header">Introduction</div>
+            <a href="#overview" class="nav-link"><span class="lang-fr">Aperçu</span><span
+                    class="lang-en">Overview</span></a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-header"><span class="lang-fr">Référence</span><span class="lang-en">Reference</span></div>
+            <a href="#print" class="nav-link">print()</a>
+            <a href="#log" class="nav-link">log()</a>
+        </div>
+        <div class="nav-group">
+            <div class="nav-header">Roadmap</div>
+            <a href="#roadmap" class="nav-link"><span class="lang-fr">Évolutions</span><span
+                    class="lang-en">Future</span></a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section id="overview">
+            <h1>Nova Programming Language</h1>
+            <div class="lang-fr">
+                <p>Nova est un langage moderne et typé statiquement. L'API d'affichage est simple : <code>print()</code>
+                    pour l'affichage brut et <code>log()</code> pour le logging avec couleurs et dates.</p>
+            </div>
+            <div class="lang-en">
+                <p>Nova is a modern, statically-typed language. The output API is simple: <code>print()</code> for raw
+                    output and <code>log()</code> for logging with colors and dates.</p>
+            </div>
+        </section>
+
+        <section id="print">
+            <h2>print()</h2>
+            <div class="lang-fr">
+                <p><strong>Polymorphe</strong> : Détecte automatiquement le type (int, float, bool, string).</p>
+            </div>
+            <div class="lang-en">
+                <p><strong>Polymorphic</strong>: Auto-detects the type (int, float, bool, string).</p>
+            </div>
+            <pre><code><span class="fn">print</span>(<span class="num">42</span>);              <span class="com">// int</span>
+<span class="fn">print</span>(<span class="num">3.14</span>);            <span class="com">// float</span>
+<span class="fn">print</span>(<span class="kw">true</span>);            <span class="com">// bool</span>
+<span class="fn">print</span>(<span class="str">"Hello"</span>);         <span class="com">// string</span>
+
+<span class="com">// With color</span>
+<span class="fn">print</span>(<span class="num">42</span>, COLOR_SUCCESS);</code></pre>
+        </section>
+
+        <section id="log">
+            <h2>log()</h2>
+            <div class="lang-fr">
+                <p>Système de logging flexible avec dates et couleurs.</p>
+            </div>
+            <div class="lang-en">
+                <p>Flexible logging system with dates and colors.</p>
+            </div>
+
+            <h3><span class="lang-fr">Raccourcis</span><span class="lang-en">Shortcuts</span></h3>
+            <pre><code><span class="fn">log_info</span>(<span class="str">"Message"</span>);
+<span class="fn">log_success</span>(<span class="str">"Done"</span>);
+<span class="fn">log_warning</span>(<span class="str">"Attention"</span>);
+<span class="fn">log_error</span>(<span class="str">"Erreur"</span>);</code></pre>
+
+            <h3><span class="lang-fr">Personnalisé</span><span class="lang-en">Custom</span></h3>
+            <pre><code><span class="com">// Color only</span>
+<span class="fn">log</span>(<span class="str">"Message"</span>, COLOR_SUCCESS);
+
+<span class="com">// Date only (white)</span>
+<span class="fn">log</span>(<span class="str">"Message"</span>, DATE_EU);
+
+<span class="com">// Date + Color</span>
+<span class="fn">log</span>(<span class="str">"Message"</span>, DATE_ISO, COLOR_INFO);</code></pre>
+
+            <h3>Colors</h3>
+            <p><code>COLOR_DEFAULT</code> (Blue), <code>COLOR_SUCCESS</code> (Green), <code>COLOR_WARNING</code>
+                (Yellow), <code>COLOR_ERROR</code> (Red), <code>COLOR_INFO</code> (Cyan), <code>COLOR_MUTED</code>
+                (Gray).</p>
+
+            <h3>Dates</h3>
+            <p><code>DATE_EU</code> (DD/MM/YYYY), <code>DATE_US</code> (MM/DD/YYYY), <code>DATE_ISO</code> (YYYY-MM-DD),
+                <code>DATE_TIMESTAMP</code></p>
+        </section>
+
+        <section id="roadmap">
+            <h2>🚀 Roadmap</h2>
+            <div class="note">
+                <ul>
+                    <li>✅ <code>print()</code> polymorphe</li>
+                    <li>✅ <code>log()</code> flexible (date, color)</li>
+                    <li>🔲 Structs / Classes</li>
+                    <li>🔲 File I/O</li>
+                    <li>🔲 String interpolation</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', next);
+            document.getElementById('themeBtn').textContent = next === 'dark' ? '☼ Light' : '☾ Dark';
+        }
+        function toggleLang() {
+            const body = document.body;
+            body.classList.toggle('en');
+            body.classList.toggle('fr');
+            document.documentElement.lang = body.classList.contains('en') ? 'en' : 'fr';
+        }
+    </script>
+</body>
+
+</html>

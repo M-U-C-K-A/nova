@@ -1,0 +1,52 @@
+// 11_flexible_print.nva - Test unified print/log API
+// Tests all variations of print() and log() with flexible arguments
+
+fn main() {
+	log("=== Flexible Print/Log Test ===", DATE_ISO, COLOR_SUCCESS);
+
+	// Test value-only
+	var num: int = 42;
+	var pi: float = 3.14;
+	var flag: bool = true;
+
+	log("Basic values:", COLOR_INFO);
+	print(num);
+	print(pi);
+	print(flag);
+	print("Hello");
+
+	// Test with COLOR only
+	log("With color:", COLOR_INFO);
+	print(num, COLOR_SUCCESS);
+	print(pi, COLOR_WARNING);
+	print(flag, COLOR_ERROR);
+	print("Styled", COLOR_INFO);
+
+	// Test with DATE only
+	log("With date:", COLOR_INFO);
+	print(num, DATE_US);
+	print(pi, DATE_EU);
+	print("Dated", DATE_ISO);
+
+	// Test with both (DATE first)
+	log("Date + Color:", COLOR_INFO);
+	print(num, DATE_ISO, COLOR_SUCCESS);
+	print(pi, DATE_US, COLOR_WARNING);
+
+	// Test with both (COLOR first - order flexible!)
+	log("Color + Date (reversed):", COLOR_INFO);
+	print(num, COLOR_SUCCESS, DATE_ISO);
+	print(pi, COLOR_WARNING, DATE_US);
+
+	// Test log() variants
+	log("Log variants:", COLOR_INFO);
+	log(123);
+	log(3.14);
+	log(true);
+	log("plain log");
+	log("colored log", COLOR_SUCCESS);
+	log("dated log", DATE_ISO);
+	log("full log", DATE_ISO, COLOR_SUCCESS);
+
+	log("All tests passed!", DATE_ISO, COLOR_SUCCESS);
+}
